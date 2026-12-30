@@ -5,43 +5,46 @@
 <style>
   html, body { margin: 0; padding: 0; background: #000; }
   #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #F1EEE6; font-family: Arial, Helvetica, sans-serif; }
-  .clip { position: absolute; inset: 0; }
-  .bg-word { position: absolute; left: -40px; top: 520px; font-size: 420px; font-weight: 900; letter-spacing: -10px; color: rgba(0,0,0,0.07); white-space: nowrap; }
-  .line { position: absolute; left: 0; width: 1080px; text-align: center; color: #1c1c1c; }
-  .line.small { top: 780px; font-size: 56px; font-family: Georgia, serif; }
-  .line.big { top: 860px; font-size: 130px; font-weight: 800; }
-  .spark { position: absolute; color: #1c1c1c; font-size: 48px; letter-spacing: 10px; }
-  .diag { position: absolute; width: 2px; background: #1c1c1c; opacity: 0.6; transform-origin: top left; }
-  .dust { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #1c1c1c; opacity: 0.4; }
-  .watermark { position: absolute; bottom: 90px; left: 0; width: 1080px; text-align: center; font-size: 36px; color: #777; }
-  .dark { background: #121212; }
-  .dark .line, .dark .spark, .dark .diag, .dark .dust { color: #F1EEE6; background-color: #F1EEE6; }
-  .dark .bg-word { color: rgba(255,255,255,0.07); }
-  .dark .watermark { color: #888; }
+  .clip { position: absolute; inset: 0; background: #F1EEE6; overflow: hidden; color: #1c1c1c; }
+  .clip.dark { background: #121212; color: #F1EEE6; }
+  .bg-word { position: absolute; left: 0; width: 1080px; top: 560px; text-align: center; font-size: 230px; font-weight: 900; letter-spacing: -6px; color: rgba(0,0,0,0.07); white-space: nowrap; }
+  .clip.dark .bg-word { color: rgba(255,255,255,0.08); }
+  .line { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .line.small { top: 790px; font-size: 60px; font-family: Georgia, serif; }
+  .line.big { top: 870px; font-size: 140px; font-weight: 800; }
+  .spark { position: absolute; font-size: 56px; letter-spacing: 12px; }
+  .diag { position: absolute; width: 3px; background: currentColor; opacity: 0.6; transform-origin: top left; }
+  .dust { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.45; }
+  .sticker { position: absolute; width: 320px; height: 320px; }
+  .sticker svg { width: 100%; height: 100%; display: block; }
+  .ring { position: absolute; left: 290px; top: 1300px; width: 500px; height: 500px; border-radius: 50%; border: 4px solid currentColor; opacity: 0.35; }
+  .watermark { position: absolute; bottom: 90px; left: 0; width: 1080px; text-align: center; font-size: 36px; color: #888; }
 </style>
 </head>
 <body>
 <div id="stage" data-composition-id="main" data-start="0" data-width="1080" data-height="1920">
 
-  <!-- सीन (cut के समय के हिसाब से: 0, 7.24, 12.5, 17.41, 23.06, 29.39, 35.49, 41.32, 48.67) -->
-  <div class="clip" id="s1" data-start="0"     data-duration="7.24"  data-track-index="0"><div class="bg-word">START</div><div class="line small">Start small</div><div class="line big">Show up</div></div>
-  <div class="clip dark" id="s2" data-start="7.24"  data-duration="5.26"  data-track-index="0"><div class="bg-word">DAILY</div><div class="line small">Even on</div><div class="line big">slow days</div></div>
-  <div class="clip" id="s3" data-start="12.5"  data-duration="4.91"  data-track-index="0"><div class="bg-word">STAY</div><div class="line small">Stay</div><div class="line big">consistent</div></div>
-  <div class="clip dark" id="s4" data-start="17.41" data-duration="5.65"  data-track-index="0"><div class="bg-word">QUIET</div><div class="line small">Progress is</div><div class="line big">quiet</div></div>
-  <div class="clip" id="s5" data-start="23.06" data-duration="6.33"  data-track-index="0"><div class="bg-word">REST</div><div class="line small">Rest is</div><div class="line big">part of it</div></div>
-  <div class="clip dark" id="s6" data-start="29.39" data-duration="6.10"  data-track-index="0"><div class="bg-word">MOVE</div><div class="line small">Keep</div><div class="line big">moving</div></div>
-  <div class="clip" id="s7" data-start="35.49" data-duration="5.83"  data-track-index="0"><div class="bg-word">FINISH</div><div class="line small">Finish</div><div class="line big">strong</div></div>
-  <div class="clip dark" id="s8" data-start="41.32" data-duration="7.35"  data-track-index="0"><div class="bg-word">NOW</div><div class="line small">Begin</div><div class="line big">again</div></div>
+  <!-- सीन: cut के समय के हिसाब से (0, 7.24, 12.5, 17.41, 23.06, 29.39, 35.49, 41.32, 48.67) -->
+  <div class="clip" id="s1" data-start="0"     data-duration="7.24"  data-track-index="0" data-sticker="watch"><div class="bg-word">START</div><div class="line small">Start small</div><div class="line big">Show up</div></div>
+  <div class="clip dark" id="s2" data-start="7.24"  data-duration="5.26"  data-track-index="0" data-sticker="king"><div class="bg-word">DAILY</div><div class="line small">Even on</div><div class="line big">slow days</div></div>
+  <div class="clip" id="s3" data-start="12.5"  data-duration="4.91"  data-track-index="0" data-sticker="flower"><div class="bg-word">STAY</div><div class="line small">Stay</div><div class="line big">consistent</div></div>
+  <div class="clip dark" id="s4" data-start="17.41" data-duration="5.65"  data-track-index="0" data-sticker="watch"><div class="bg-word">QUIET</div><div class="line small">Progress is</div><div class="line big">quiet</div></div>
+  <div class="clip" id="s5" data-start="23.06" data-duration="6.33"  data-track-index="0" data-sticker="king"><div class="bg-word">REST</div><div class="line small">Rest is</div><div class="line big">part of it</div></div>
+  <div class="clip dark" id="s6" data-start="29.39" data-duration="6.10"  data-track-index="0" data-sticker="flower"><div class="bg-word">MOVE</div><div class="line small">Keep</div><div class="line big">moving</div></div>
+  <div class="clip" id="s7" data-start="35.49" data-duration="5.83"  data-track-index="0" data-sticker="watch"><div class="bg-word">FINISH</div><div class="line small">Finish</div><div class="line big">strong</div></div>
+  <div class="clip dark" id="s8" data-start="41.32" data-duration="7.35"  data-track-index="0" data-sticker="king"><div class="bg-word">NOW</div><div class="line small">Begin</div><div class="line big">again</div></div>
 
-  <!-- सजावट: sparkles, diagonal lines, धूल के कण (हर सीन पर चलते हैं) -->
+  <!-- सजावट (हर सीन पर): ✦ stars, diagonal lines, रिंग, धूल के कण -->
   <div class="spark" style="left:60px; top:90px;">✦✦✦</div>
   <div class="spark" style="right:60px; top:90px;">✦✦✦</div>
-  <div class="diag" style="left:120px; top:0px; height:700px; transform: rotate(18deg);"></div>
-  <div class="diag" style="right:120px; top:1200px; height:500px; transform: rotate(-22deg);"></div>
-  <div class="dust" style="left:220px; top:400px;"></div>
-  <div class="dust" style="left:820px; top:620px;"></div>
+  <div class="diag" style="left:120px; top:0px; height:760px; transform: rotate(18deg);"></div>
+  <div class="diag" style="right:120px; top:1150px; height:560px; transform: rotate(-22deg);"></div>
+  <div class="ring"></div>
+  <div class="dust" style="left:220px; top:420px;"></div>
+  <div class="dust" style="left:820px; top:640px;"></div>
   <div class="dust" style="left:520px; top:1300px;"></div>
-  <div class="dust" style="left:300px; top:1500px;"></div>
+  <div class="dust" style="left:300px; top:1550px;"></div>
+  <div class="dust" style="left:760px; top:1500px;"></div>
 
   <div class="watermark">@yourhandle</div>
 
@@ -60,7 +63,62 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script>
-  // हर सीन के टेक्स्ट: blur से उभरना, फिर अगले सीन से पहले धुंधला होकर जाना
+  // ---- SVG stickers: पूरी तरह code से बने (कोई बाहरी फ़ाइल नहीं) ----
+  const ticks = Array.from({ length: 12 }, (_, i) => {
+    const a = (i * 30) * Math.PI / 180;
+    const x1 = 100 + Math.sin(a) * 66, y1 = 100 - Math.cos(a) * 66;
+    const x2 = 100 + Math.sin(a) * 78, y2 = 100 - Math.cos(a) * 78;
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="4"/>`;
+  }).join('');
+  const petals = Array.from({ length: 12 }, (_, i) =>
+    `<ellipse cx="100" cy="48" rx="20" ry="52" transform="rotate(${i * 30} 100 100)" fill="currentColor" opacity="0.9"/>`
+  ).join('');
+
+  const SVG = {
+    // जेब घड़ी
+    watch: `<svg viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="10"/>
+      <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="3"/>
+      ${ticks}
+      <line x1="100" y1="100" x2="100" y2="40" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+      <line x1="100" y1="100" x2="150" y2="122" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="8" fill="currentColor"/>
+    </svg>`,
+    // सूरजमुखी
+    flower: `<svg viewBox="0 0 200 200">
+      ${petals}
+      <circle cx="100" cy="100" r="34" fill="currentColor" opacity="0.4"/>
+      <circle cx="100" cy="100" r="34" fill="none" stroke="currentColor" stroke-width="3"/>
+    </svg>`,
+    // शतरंज का राजा
+    king: `<svg viewBox="0 0 200 280">
+      <rect x="36" y="252" width="128" height="22" rx="6" fill="currentColor"/>
+      <path d="M52 252 C58 216 76 198 86 178 L114 178 C124 198 142 216 148 252 Z" fill="currentColor"/>
+      <rect x="76" y="164" width="48" height="16" rx="5" fill="currentColor"/>
+      <path d="M84 164 C66 140 78 118 100 118 C122 118 134 140 116 164 Z" fill="currentColor"/>
+      <rect x="96" y="40" width="8" height="34" fill="currentColor"/>
+      <rect x="84" y="50" width="32" height="7" fill="currentColor"/>
+    </svg>`,
+  };
+
+  // हर sticker को उसके सीन में रखें, और जगह के हिसाब से स्टाइल दें
+  const POS = {
+    watch:  'left:60px;  top:230px;  width:300px; height:300px;',
+    flower: 'left:640px; top:1240px; width:420px; height:420px;',
+    king:   'left:330px; top:1260px; width:380px; height:440px;',
+  };
+  document.querySelectorAll('.clip').forEach(clip => {
+    const type = clip.dataset.sticker;
+    if (!type) return;
+    const div = document.createElement('div');
+    div.className = 'sticker';
+    div.setAttribute('style', POS[type]);
+    div.innerHTML = SVG[type];
+    clip.appendChild(div);
+  });
+
+  // ---- Timeline ----
+  const TOTAL = 48.67;
   const tl = gsap.timeline({ paused: true });
   const scenes = [
     { id: 's1', start: 0,     dur: 7.24 },
@@ -77,22 +135,43 @@
     const el = document.getElementById(s.id);
     const lines = el.querySelectorAll('.line');
     const word = el.querySelector('.bg-word');
-    // पृष्ठभूमि शब्द धीरे से खिसकता है
-    tl.fromTo(word, { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 1.2, ease: 'power2.out' }, s.start);
-    // हर लाइन blur-focus से उभरती है
+    const st = el.querySelector('.sticker');
+
+    // पृष्ठभूमि शब्द
+    tl.fromTo(word, { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 1.2, ease: 'power2.out' }, s.start);
+
+    // टेक्स्ट: blur से उभरना
     lines.forEach((ln, i) => {
       tl.fromTo(ln,
         { filter: 'blur(14px)', opacity: 0, y: 30 },
         { filter: 'blur(0px)', opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
         s.start + 0.3 + i * 0.35);
     });
-    // सीन के आख़िर में धुंधला होकर जाना
+
+    // Sticker: back-ease से उछलकर आना, फिर धीरे तैरना
+    if (st) {
+      tl.fromTo(st,
+        { scale: 0.5, rotation: -14, opacity: 0 },
+        { scale: 1, rotation: 0, opacity: 1, duration: 1, ease: 'back.out(1.6)' },
+        s.start + 0.2);
+      const floats = Math.max(1, Math.floor((s.dur - 2) / 2.5));
+      tl.to(st, { y: -18, duration: 1.25, yoyo: true, repeat: floats * 2 - 1, ease: 'sine.inOut' }, s.start + 1.2);
+      tl.to(st, { opacity: 0, duration: 0.4 }, s.start + s.dur - 0.4);
+    }
+
+    // सीन के आख़िर में टेक्स्ट धुंधला होकर जाए
     tl.to(lines, { filter: 'blur(10px)', opacity: 0, duration: 0.5, ease: 'power2.in' }, s.start + s.dur - 0.5);
   });
 
-  // धूल के कण ऊपर-नीचे तैरते हैं
+  // ring: हर सीन की शुरुआत में बड़ी होकर घूमे
+  const ring = document.querySelector('.ring');
+  scenes.forEach(s => {
+    tl.fromTo(ring, { scale: 0.6, rotation: 0, opacity: 0 }, { scale: 1, rotation: 90, opacity: 0.35, duration: 2.5, ease: 'power2.out' }, s.start);
+  });
+
+  // धूल के कण (कुल लंबाई 48.67 सेकंड के अंदर)
   document.querySelectorAll('.dust').forEach((d, i) => {
-    tl.to(d, { y: -40, x: 15, duration: 3, yoyo: true, repeat: Math.ceil(48.67 / 3), ease: 'sine.inOut' }, i * 0.4);
+    tl.to(d, { y: -40, x: 15, duration: 3, yoyo: true, repeat: 7, ease: 'sine.inOut' }, i * 0.4);
   });
 
   // HyperFrames runtime के लिए timeline register करें
