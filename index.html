@@ -7,34 +7,37 @@
   #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #F1EEE6; font-family: Arial, Helvetica, sans-serif; }
   .clip { position: absolute; inset: 0; background: #F1EEE6; overflow: hidden; color: #1c1c1c; }
   .clip.dark { background: #121212; color: #F1EEE6; }
-  .bg-word { position: absolute; left: 0; width: 1080px; top: 560px; text-align: center; font-size: 230px; font-weight: 900; letter-spacing: -6px; color: rgba(0,0,0,0.07); white-space: nowrap; }
+  .bg-word { position: absolute; left: 0; width: 1080px; top: 470px; text-align: center; font-size: 250px; font-weight: 900; letter-spacing: -6px; color: rgba(0,0,0,0.07); white-space: nowrap; }
   .clip.dark .bg-word { color: rgba(255,255,255,0.08); }
-  .line { position: absolute; left: 0; width: 1080px; text-align: center; }
-  .line.small { top: 790px; font-size: 60px; font-family: Georgia, serif; }
-  .line.big { top: 870px; font-size: 140px; font-weight: 800; }
   .spark { position: absolute; font-size: 56px; letter-spacing: 12px; }
   .diag { position: absolute; width: 3px; background: currentColor; opacity: 0.6; transform-origin: top left; }
   .dust { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.45; }
-  .sticker { position: absolute; width: 320px; height: 320px; }
+  .sticker { position: absolute; }
   .sticker svg { width: 100%; height: 100%; display: block; }
   .ring { position: absolute; left: 290px; top: 1300px; width: 500px; height: 500px; border-radius: 50%; border: 4px solid currentColor; opacity: 0.35; }
   .watermark { position: absolute; bottom: 90px; left: 0; width: 1080px; text-align: center; font-size: 36px; color: #888; }
+
+  /* वोकल्स के साथ टेक्स्ट: सफ़ेद रंग + difference, ताकि cream और dark दोनों पर साफ़ दिखे */
+  #captions { position: absolute; left: 0; top: 600px; width: 1080px; height: 760px; color: #fff; mix-blend-mode: difference; }
+  .group { position: absolute; left: 60px; width: 960px; top: 0; height: 760px; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 6px 22px; }
+  .w { display: inline-block; font-size: 84px; font-weight: 700; line-height: 1.05; opacity: 0; }
+  .w.emph { font-size: 180px; font-weight: 900; letter-spacing: -4px; line-height: 0.95; }
 </style>
 </head>
 <body>
 <div id="stage" data-composition-id="main" data-start="0" data-width="1080" data-height="1920">
 
-  <!-- सीन: cut के समय के हिसाब से (0, 7.24, 12.5, 17.41, 23.06, 29.39, 35.49, 41.32, 48.67) -->
-  <div class="clip" id="s1" data-start="0"     data-duration="7.24"  data-track-index="0" data-sticker="watch"><div class="bg-word">START</div><div class="line small">Start small</div><div class="line big">Show up</div></div>
-  <div class="clip dark" id="s2" data-start="7.24"  data-duration="5.26"  data-track-index="0" data-sticker="king"><div class="bg-word">DAILY</div><div class="line small">Even on</div><div class="line big">slow days</div></div>
-  <div class="clip" id="s3" data-start="12.5"  data-duration="4.91"  data-track-index="0" data-sticker="flower"><div class="bg-word">STAY</div><div class="line small">Stay</div><div class="line big">consistent</div></div>
-  <div class="clip dark" id="s4" data-start="17.41" data-duration="5.65"  data-track-index="0" data-sticker="watch"><div class="bg-word">QUIET</div><div class="line small">Progress is</div><div class="line big">quiet</div></div>
-  <div class="clip" id="s5" data-start="23.06" data-duration="6.33"  data-track-index="0" data-sticker="king"><div class="bg-word">REST</div><div class="line small">Rest is</div><div class="line big">part of it</div></div>
-  <div class="clip dark" id="s6" data-start="29.39" data-duration="6.10"  data-track-index="0" data-sticker="flower"><div class="bg-word">MOVE</div><div class="line small">Keep</div><div class="line big">moving</div></div>
-  <div class="clip" id="s7" data-start="35.49" data-duration="5.83"  data-track-index="0" data-sticker="watch"><div class="bg-word">FINISH</div><div class="line small">Finish</div><div class="line big">strong</div></div>
-  <div class="clip dark" id="s8" data-start="41.32" data-duration="7.35"  data-track-index="0" data-sticker="king"><div class="bg-word">NOW</div><div class="line small">Begin</div><div class="line big">again</div></div>
+  <!-- सीन (cut के समय के हिसाब से) -->
+  <div class="clip" id="s1" data-start="0"     data-duration="7.24"  data-track-index="0" data-sticker="watch"><div class="bg-word">NIGHT</div></div>
+  <div class="clip dark" id="s2" data-start="7.24"  data-duration="5.26"  data-track-index="0" data-sticker="king"><div class="bg-word">LAKE</div></div>
+  <div class="clip" id="s3" data-start="12.5"  data-duration="4.91"  data-track-index="0" data-sticker="flower"><div class="bg-word">COURAGE</div></div>
+  <div class="clip dark" id="s4" data-start="17.41" data-duration="5.65"  data-track-index="0" data-sticker="watch"><div class="bg-word">PETER</div></div>
+  <div class="clip" id="s5" data-start="23.06" data-duration="6.33"  data-track-index="0" data-sticker="king"><div class="bg-word">WATER</div></div>
+  <div class="clip dark" id="s6" data-start="29.39" data-duration="6.10"  data-track-index="0" data-sticker="flower"><div class="bg-word">WIND</div></div>
+  <div class="clip" id="s7" data-start="35.49" data-duration="5.83"  data-track-index="0" data-sticker="watch"><div class="bg-word">SAVE</div></div>
+  <div class="clip dark" id="s8" data-start="41.32" data-duration="7.35"  data-track-index="0" data-sticker="king"><div class="bg-word">DOUBT</div></div>
 
-  <!-- सजावट (हर सीन पर): ✦ stars, diagonal lines, रिंग, धूल के कण -->
+  <!-- सजावट -->
   <div class="spark" style="left:60px; top:90px;">✦✦✦</div>
   <div class="spark" style="right:60px; top:90px;">✦✦✦</div>
   <div class="diag" style="left:120px; top:0px; height:760px; transform: rotate(18deg);"></div>
@@ -45,6 +48,9 @@
   <div class="dust" style="left:520px; top:1300px;"></div>
   <div class="dust" style="left:300px; top:1550px;"></div>
   <div class="dust" style="left:760px; top:1500px;"></div>
+
+  <!-- वोकल्स के साथ टेक्स्ट -->
+  <div id="captions"></div>
 
   <div class="watermark">@yourhandle</div>
 
@@ -63,7 +69,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script>
-  // ---- SVG stickers: पूरी तरह code से बने (कोई बाहरी फ़ाइल नहीं) ----
+  const TOTAL = 48.67;
+
+  // ---- SVG stickers (code से) ----
   const ticks = Array.from({ length: 12 }, (_, i) => {
     const a = (i * 30) * Math.PI / 180;
     const x1 = 100 + Math.sin(a) * 66, y1 = 100 - Math.cos(a) * 66;
@@ -73,35 +81,25 @@
   const petals = Array.from({ length: 12 }, (_, i) =>
     `<ellipse cx="100" cy="48" rx="20" ry="52" transform="rotate(${i * 30} 100 100)" fill="currentColor" opacity="0.9"/>`
   ).join('');
-
   const SVG = {
-    // जेब घड़ी
     watch: `<svg viewBox="0 0 200 200">
       <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="10"/>
       <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="3"/>
       ${ticks}
       <line x1="100" y1="100" x2="100" y2="40" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
       <line x1="100" y1="100" x2="150" y2="122" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="100" cy="100" r="8" fill="currentColor"/>
-    </svg>`,
-    // सूरजमुखी
-    flower: `<svg viewBox="0 0 200 200">
-      ${petals}
+      <circle cx="100" cy="100" r="8" fill="currentColor"/></svg>`,
+    flower: `<svg viewBox="0 0 200 200">${petals}
       <circle cx="100" cy="100" r="34" fill="currentColor" opacity="0.4"/>
-      <circle cx="100" cy="100" r="34" fill="none" stroke="currentColor" stroke-width="3"/>
-    </svg>`,
-    // शतरंज का राजा
+      <circle cx="100" cy="100" r="34" fill="none" stroke="currentColor" stroke-width="3"/></svg>`,
     king: `<svg viewBox="0 0 200 280">
       <rect x="36" y="252" width="128" height="22" rx="6" fill="currentColor"/>
       <path d="M52 252 C58 216 76 198 86 178 L114 178 C124 198 142 216 148 252 Z" fill="currentColor"/>
       <rect x="76" y="164" width="48" height="16" rx="5" fill="currentColor"/>
       <path d="M84 164 C66 140 78 118 100 118 C122 118 134 140 116 164 Z" fill="currentColor"/>
       <rect x="96" y="40" width="8" height="34" fill="currentColor"/>
-      <rect x="84" y="50" width="32" height="7" fill="currentColor"/>
-    </svg>`,
+      <rect x="84" y="50" width="32" height="7" fill="currentColor"/></svg>`,
   };
-
-  // हर sticker को उसके सीन में रखें, और जगह के हिसाब से स्टाइल दें
   const POS = {
     watch:  'left:60px;  top:230px;  width:300px; height:300px;',
     flower: 'left:640px; top:1240px; width:420px; height:420px;',
@@ -117,9 +115,75 @@
     clip.appendChild(div);
   });
 
-  // ---- Timeline ----
-  const TOTAL = 48.67;
+  // ---- वोकल्स: हर शब्द = "शब्द@शुरू_का_सेकंड" (ट्रांसक्रिप्ट से) ----
+  const RAW = [
+    "In@0.19","the@0.35","dark@0.43","of@0.87","night,@0.99","a@1.79","man@1.87","was@2.27","walking@2.51","on@3.07","the@3.15","water,@3.31",
+    "and@4.27","one@4.43","of@4.63","his@4.75","disciples@4.91","started@5.51","to@5.91","sink.@5.99",
+    "In@7.31","the@7.43","fourth@7.55","watch@7.95","of@8.27","the@8.39","night,@8.51",
+    "Jesus@9.19","came@9.63","to@9.95","the@10.11","disciples@10.19","walking@10.91","on@11.35","the@11.47","lake.@11.55",
+    "Jesus@12.55","said,@12.99","Take@13.63","courage@13.99","it@14.75","is@14.99","I@15.15","do@15.83","not@15.95","be@16.27","afraid.@16.43",
+    "Peter@17.47","answered,@17.87","Lord,@18.67","if@19.47","it@19.63","is@19.79","you,@20.03","command@20.59","me@21.07","to@21.23","come@21.35","to@21.63","you@21.83","on@21.95","the@22.07","water.@22.15",
+    "Jesus@23.15","said,@23.59","Come.@24.19",
+    "So@24.99","Peter@25.23","got@25.71","out@26.03","of@26.23","the@26.31","boat@26.43","and@26.83","walked@27.11","on@27.55","the@27.67","water@27.79","toward@28.19","Jesus.@28.63",
+    "But@29.48","when@29.6","he@29.8","saw@29.88","the@30.2","strong@30.36","wind,@30.84","he@31.32","was@31.48","afraid,@31.64",
+    "and@32.52","as@32.68","he@32.84","began@32.92","to@33.32","sink,@33.44","he@33.96","cried@34.12","out,@34.48",
+    "Lord,@35","save@35.48","me!@36.04",
+    "Jesus@36.8","immediately@37.16","reached@37.96","out@38.44","his@38.56","hand@38.76","and@39.08","caught@39.24","him@39.56","and@39.96","said,@40.12",
+    "You@40.84","of@41.12","little@41.24","faith,@41.64",
+    "why@42.44","did@42.68","you@42.84","doubt?@43",
+    "What@44","do@44.28","you@44.36","think@44.44","Peter@44.76","was@45.12","thinking@45.32","as@45.84","he@46","started@46.08","to@46.52","sink?@46.6",
+    "Tell@47.56","me@47.68","in@47.88","the@47.96","comments.@48.04"
+  ];
+  const EMPH = new Set(['courage','afraid','sink','faith','doubt','save','lord','come','jesus','peter','wind','night','water','lake']);
+
+  const words = RAW.map((s, i) => {
+    const k = s.lastIndexOf('@');
+    const text = s.slice(0, k);
+    const start = parseFloat(s.slice(k + 1));
+    const next = i + 1 < RAW.length ? parseFloat(RAW[i + 1].slice(RAW[i + 1].lastIndexOf('@') + 1)) : TOTAL;
+    const norm = text.replace(/[^\p{L}]/gu, '').toLowerCase();
+    return { text, start, end: next, emph: EMPH.has(norm) };
+  });
+
+  // ---- समूह: पॉज़ (0.6 सेकंड+), वाक्य के अंत, या 4 शब्द पर नया समूह ----
+  const groups = [];
+  let cur = [];
+  words.forEach((w, i) => {
+    const prev = cur[cur.length - 1];
+    const pause = prev && (w.start - prev.start) > 0.6;
+    const sentenceEnd = prev && /[.!?;]$/.test(prev.text);
+    if (cur.length && (pause || sentenceEnd || cur.length >= 4)) {
+      groups.push(cur); cur = [];
+    }
+    cur.push(w);
+  });
+  if (cur.length) groups.push(cur);
+
+  // ---- DOM बनाना ----
+  const captions = document.getElementById('captions');
   const tl = gsap.timeline({ paused: true });
+
+  groups.forEach(g => {
+    const gEl = document.createElement('div');
+    gEl.className = 'group';
+    g.forEach(w => {
+      const span = document.createElement('span');
+      span.className = 'w' + (w.emph ? ' emph' : '');
+      span.textContent = w.text;
+      gEl.appendChild(span);
+      // हर शब्द ठीक उसी सेकंड पर blur से उभरे
+      tl.fromTo(span,
+        { opacity: 0, filter: 'blur(12px)', y: 24, scale: 0.92 },
+        { opacity: 1, filter: 'blur(0px)', y: 0, scale: 1, duration: 0.26, ease: w.emph ? 'back.out(2)' : 'power2.out' },
+        w.start);
+    });
+    captions.appendChild(gEl);
+    // समूह के आख़िर में धीरे से गायब
+    const groupEnd = g[g.length - 1].end;
+    tl.to(gEl, { opacity: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power2.in' }, Math.max(groupEnd - 0.18, g[0].start + 0.5));
+  });
+
+  // ---- सीन: बैकग्राउंड शब्द + stickers ----
   const scenes = [
     { id: 's1', start: 0,     dur: 7.24 },
     { id: 's2', start: 7.24,  dur: 5.26 },
@@ -130,25 +194,11 @@
     { id: 's7', start: 35.49, dur: 5.83 },
     { id: 's8', start: 41.32, dur: 7.35 },
   ];
-
   scenes.forEach(s => {
     const el = document.getElementById(s.id);
-    const lines = el.querySelectorAll('.line');
     const word = el.querySelector('.bg-word');
     const st = el.querySelector('.sticker');
-
-    // पृष्ठभूमि शब्द
     tl.fromTo(word, { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 1.2, ease: 'power2.out' }, s.start);
-
-    // टेक्स्ट: blur से उभरना
-    lines.forEach((ln, i) => {
-      tl.fromTo(ln,
-        { filter: 'blur(14px)', opacity: 0, y: 30 },
-        { filter: 'blur(0px)', opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
-        s.start + 0.3 + i * 0.35);
-    });
-
-    // Sticker: back-ease से उछलकर आना, फिर धीरे तैरना
     if (st) {
       tl.fromTo(st,
         { scale: 0.5, rotation: -14, opacity: 0 },
@@ -158,12 +208,9 @@
       tl.to(st, { y: -18, duration: 1.25, yoyo: true, repeat: floats * 2 - 1, ease: 'sine.inOut' }, s.start + 1.2);
       tl.to(st, { opacity: 0, duration: 0.4 }, s.start + s.dur - 0.4);
     }
-
-    // सीन के आख़िर में टेक्स्ट धुंधला होकर जाए
-    tl.to(lines, { filter: 'blur(10px)', opacity: 0, duration: 0.5, ease: 'power2.in' }, s.start + s.dur - 0.5);
   });
 
-  // ring: हर सीन की शुरुआत में बड़ी होकर घूमे
+  // रिंग: हर सीन की शुरुआत में
   const ring = document.querySelector('.ring');
   scenes.forEach(s => {
     tl.fromTo(ring, { scale: 0.6, rotation: 0, opacity: 0 }, { scale: 1, rotation: 90, opacity: 0.35, duration: 2.5, ease: 'power2.out' }, s.start);
