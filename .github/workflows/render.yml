@@ -1,16 +1,45 @@
-name: Render video
-on: workflow_dispatch
+name: Build reel
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "input/**"
+      - "assets/**"
+      - "config.json"
+      - "build_reel.py"
+      - ".github/workflows/render.yml"
+
+permissions:
+  contents: read
+
 jobs:
-  render:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          node-version: 22
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: npx hyperframes render --output output.mp4
-      - uses: actions/upload-artifact@v4
+          python-version: "3.11"
+
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install transcription (optional, falls back to script if it fails)
+        run: pip install faster-whisper || echo "faster-whisper not installed; script fallback will be used"
+
+      - name: Build reel
+        run: python build_reel.py
+
+      - name: Upload final video
+        uses: actions/upload-artifact@v4
         with:
-          name: video
-          path: output.mp4
+          name: reel-final
+          path: output/reel_final.mp4
+          if-no-files-found: error
