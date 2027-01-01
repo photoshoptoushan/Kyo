@@ -1,0 +1,58 @@
+{
+  "raw": "input/raw.mp4",
+  "language": "en",
+  "captions": true,
+  "use_transcription": true,
+  "whisper_model": "small",
+  "script": "Hello everyone, I am Sneha, wishing you a very happy Women's Day. Celebrate women every day. Thank you.",
+  "speech_window": [
+    1.1,
+    9.0
+  ],
+  "emphasis": [
+    "Sneha",
+    "Women's",
+    "Day",
+    "Celebrate",
+    "Thank"
+  ],
+  "caption_y": 1150,
+  "word_size": 105,
+  "emph_size": 165,
+  "word_color": "white",
+  "emph_color": "0xFFD400",
+  "ramp": [
+    [
+      0,
+      2.5,
+      1.0
+    ],
+    [
+      2.5,
+      4.5,
+      0.5
+    ],
+    [
+      4.5,
+      10.36,
+      1.25
+    ]
+  ],
+  "grade": {
+    "contrast": 1.12,
+    "saturation": 1.25,
+    "gamma": 1.04,
+    "warm_r": 0.06,
+    "warm_g": 0.02,
+    "warm_b": -0.05
+  },
+  "whip": true,
+  "flash": true,
+  "voice_gain": 1.0,
+  "sfx_gain": 0.6,
+  "sfx": {
+    "enabled": true,
+    "whoosh_file": "assets/sfx_whoosh.wav"
+  },
+  "stickers": []
+}
